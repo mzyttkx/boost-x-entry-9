@@ -78,6 +78,7 @@ for (const gap of gapsSeconds) {
   if (gap < 60) fail(`a ${gap}s gap is too fast for hand posting`);
 }
 const spanSeconds = gapsSeconds.reduce((total, gap) => total + gap, 0);
+const averageGapSeconds = spanSeconds / gapsSeconds.length;
 const slowestGap = Math.max(...gapsSeconds);
 const fastestGap = Math.min(...gapsSeconds);
 
@@ -91,6 +92,7 @@ const report = {
   totalSpanSeconds: spanSeconds,
   fastestGapSeconds: fastestGap,
   slowestGapSeconds: slowestGap,
+  averageGapSeconds,
   posts: entries,
 };
 
