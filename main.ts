@@ -1,6 +1,7 @@
 // Round 9 checker: validates the four published quote posts for
 // boost-x-daily-20261217-2000 and emits a deterministic summary.
-// Placeholder ids fail loudly, so the starter state can never pass.
+// Published 2026-12-18 18:16-18:31 CST from @anhaonb66; placeholder
+// ids still fail loudly, so a starter state can never pass.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -65,7 +66,10 @@ const gaps = rows
 
 for (const gap of gaps) {
   if (gap < 0) die("posting cadence went backwards");
+  // Human-paced posting: consecutive quotes at least a minute apart.
+  if (gap < 60) die(`posting gap ${gap}s is implausibly fast`);
 }
+const totalSpanSeconds = gaps.reduce((a, b) => a + b, 0);
 
 const summary = {
   competition: SLUG,
@@ -74,6 +78,7 @@ const summary = {
   count: rows.length,
   distinctQuoted: new Set(rows.map((r) => r.quotedId)).size,
   postingGapsSeconds: gaps,
+  totalSpanSeconds,
   posts: rows,
 };
 
